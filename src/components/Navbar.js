@@ -4,16 +4,18 @@ import { useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import Image from "next/image";
-// import logo from "../../public/assets/Horizon-Logo.png";
 import logo from "../../public/assets/horizon_logo.png";
+
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const links = [
+  // Expanded links specifically for full mobile navigation visibility
+  const mobileLinks = [
     { name: "Home", href: "#" },
-    { name: "About", href: "#about" },
     { name: "Services", href: "#services" },
-    { name: "FAQ", href: "#faq" },
+    { name: "Results", href: "#results" },
+    { name: "Process", href: "#process" },
+    { name: "About", href: "#about" },
   ];
 
   return (
@@ -29,22 +31,25 @@ const Navbar = () => {
           />
         </Link>
 
-        {/* Desktop Links */}
+        {/* Desktop Links - Strictly 3 options with Book Now Highlighted */}
         <div className="hidden md:flex items-center gap-8">
-          {links.map((link) => (
-            <Link
-              key={link.name}
-              href={link.href}
-              className="text-white/70 hover:text-[#F2D05A] transition-colors text-sm font-semibold"
-            >
-              {link.name}
-            </Link>
-          ))}
+          <Link
+            href="#"
+            className="text-white/70 hover:text-[#F2D05A] transition-colors text-sm font-semibold"
+          >
+            Home
+          </Link>
+          <Link
+            href="#services"
+            className="text-white/70 hover:text-[#F2D05A] transition-colors text-sm font-semibold"
+          >
+            Services
+          </Link>
           <Link
             href="#contact"
-            className="bg-[#D86646] text-white px-6 py-2 rounded-full text-sm font-bold"
+            className="bg-[#D86646] text-white px-6 py-2 rounded-full text-sm font-bold hover:shadow-[0_0_15px_rgba(216,102,70,0.4)] transition-all"
           >
-            Contact Us
+            Book Now
           </Link>
         </div>
 
@@ -57,15 +62,15 @@ const Navbar = () => {
         </button>
       </div>
 
-      {/* Mobile Menu Dropdown */}
+      {/* Mobile Menu Dropdown - Complete 6-item mapping */}
       {isOpen && (
         <div className="md:hidden absolute top-full left-0 w-full bg-[#0a0a0a] border-b border-white/10 p-6 flex flex-col gap-6 animate-in slide-in-from-top duration-300">
-          {links.map((link) => (
+          {mobileLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
               onClick={() => setIsOpen(false)}
-              className="text-xl text-white font-medium"
+              className="text-xl text-white font-medium hover:text-[#F2D05A] transition-colors"
             >
               {link.name}
             </Link>
@@ -73,9 +78,9 @@ const Navbar = () => {
           <Link
             href="#contact"
             onClick={() => setIsOpen(false)}
-            className="bg-[#D86646] text-white p-4 rounded-xl text-center font-bold"
+            className="bg-[#D86646] text-white p-4 rounded-xl text-center font-bold text-xl"
           >
-            Contact Us
+            Contact
           </Link>
         </div>
       )}
