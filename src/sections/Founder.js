@@ -48,7 +48,7 @@ const Founder = () => {
 
             <div className="space-y-4 text-white/70 text-base md:text-lg leading-relaxed font-light">
               <p>
-                After years of grinding as a head chef in Australia, I walked
+                After years of operating a small business in Australia, I walked
                 away from the traditional path to create something better — for
                 myself and for the businesses I serve.
               </p>
