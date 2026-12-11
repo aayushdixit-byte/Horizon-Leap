@@ -2,7 +2,6 @@
 import Navbar from "@/components/Navbar";
 import Hero from "@/sections/Hero";
 import Problem from "@/sections/Problem";
-import RevolvingLogo from "@/components/RevolvingLogo";
 import Services from "@/sections/Services";
 import Methodology from "@/sections/Methodology";
 import TrustBar from "@/sections/TrustBar";
